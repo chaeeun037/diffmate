@@ -8,6 +8,8 @@
   const CARD_W = 300
   const MIN_RAIL = CARD_W + GAP + 16   // 이보다 좁으면 줄 아래 인라인으로 떨어뜨린다
   const POLL_MS = 3000
+  // 확장을 다시 불러온 뒤엔 옛 스크립트에서 chrome.runtime 이 끊기므로 처음 한 번만 읽어 둔다
+  const VERSION = `v${chrome.runtime.getManifest().version}`
 
   const state = {
     ctx: null,            // { repo, pr, commit }
@@ -1457,11 +1459,11 @@
     pill.appendChild(claudeIcon(20))
     const label = document.createElement('span')
     if (state.offline) {
-      label.textContent = '데몬 꺼짐 — yarn notes'
+      label.textContent = `데몬 꺼짐 — yarn notes · ${VERSION}`
     } else {
       const open = state.data.notes.filter((n) => n.status === 'open').length
       const files = Object.keys(state.data.files || {}).length
-      label.textContent = `메모 ${state.data.notes.length} · 미답변 ${open}${files ? ` · 요약 ${files}` : ''}`
+      label.textContent = `메모 ${state.data.notes.length} · 미답변 ${open}${files ? ` · 요약 ${files}` : ''} · ${VERSION}`
     }
     pill.appendChild(label)
   }
